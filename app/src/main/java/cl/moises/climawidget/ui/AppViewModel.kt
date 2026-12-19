@@ -99,7 +99,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun setForeground(visible: Boolean) {
+    fun markForeground(visible: Boolean) {
         foreground = visible
     }
 

@@ -67,6 +67,7 @@ import cl.moises.climawidget.core.MoonPhase
 import cl.moises.climawidget.core.Quake
 import cl.moises.climawidget.core.Weather
 import cl.moises.climawidget.core.WeatherCodes
+import cl.moises.climawidget.data.QuakeText
 import java.time.ZoneId
 import kotlin.math.PI
 import kotlin.math.cos
@@ -605,7 +606,7 @@ private fun QuakesCard(quakes: List<Quake>, now: Long) {
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(
-                            q.place,
+                            QuakeText.es(q.place),
                             style = MaterialTheme.typography.bodyLarge,
                             color = Color.White,
                             maxLines = 2,

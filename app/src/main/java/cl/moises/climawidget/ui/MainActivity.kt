@@ -88,7 +88,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        vm.setForeground(true)
+        vm.markForeground(true)
     }
 
     override fun onResume() {
@@ -98,7 +98,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
-        vm.setForeground(false)
+        vm.markForeground(false)
         super.onStop()
     }
 

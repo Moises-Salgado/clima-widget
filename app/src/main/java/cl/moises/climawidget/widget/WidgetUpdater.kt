@@ -27,6 +27,9 @@ object WidgetUpdater {
         Thread(r, "clima-widget").apply { isDaemon = true }
     }
 
+    /** Serializa los dibujos que llegan desde otros hilos (app, trabajador) para que uno viejo no pise a uno nuevo. */
+    private val lock = Any()
+
     /** Redibuja todos los widgets de los tres tamaños. Desde el hilo principal, el trabajo pasa a segundo plano. */
     fun updateAll(ctx: Context) {
         val app = ctx.applicationContext
@@ -47,7 +50,9 @@ object WidgetUpdater {
         runAsync(receiver) {
             val mgr = AppWidgetManager.getInstance(app) ?: return@runAsync
             val opts = options ?: mgr.getAppWidgetOptions(appWidgetId)
-            updateOne(app, mgr, kind, appWidgetId, opts, SettingsStore.load(app), cachedWeather(app))
+            synchronized(lock) {
+                updateOne(app, mgr, kind, appWidgetId, opts, SettingsStore.load(app), cachedWeather(app))
+            }
         }
     }
 
@@ -64,7 +69,9 @@ object WidgetUpdater {
         }
     }
 
-    private fun updateAllNow(ctx: Context) {
+    private fun updateAllNow(ctx: Context) = synchronized(lock) { updateAllLocked(ctx) }
+
+    private fun updateAllLocked(ctx: Context) {
         val mgr = AppWidgetManager.getInstance(ctx) ?: return
         val settings = SettingsStore.load(ctx)
         val weather = cachedWeather(ctx)
