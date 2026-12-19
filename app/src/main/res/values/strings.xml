@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Clima Aquí</string>
+    <string name="widget_name">Hora y clima</string>
+    <string name="widget_descripcion">Hora, fecha y clima de la comuna donde estás, por GPS</string>
+    <string name="permitir">Permitir ubicación</string>
+    <string name="permitir_siempre">Permitir ubicación todo el tiempo</string>
+    <string name="actualizar">Actualizar ahora</string>
+    <string name="poner_widget">Poner el widget en el inicio</string>
+</resources>

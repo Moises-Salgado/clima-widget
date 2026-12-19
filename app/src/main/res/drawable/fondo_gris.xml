@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="270" android:startColor="#C23D5266" android:endColor="#B37F95A9" />
+    <corners android:radius="@dimen/radio_widget" />
+    <stroke android:width="1.5dp" android:color="#8CFFFFFF" />
+</shape>

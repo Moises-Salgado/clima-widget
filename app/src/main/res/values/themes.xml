@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Clima" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#0F2A5C</item>
+        <item name="android:navigationBarColor">#14336E</item>
+        <item name="android:colorAccent">#FFD45C</item>
+    </style>
+
+    <style name="Boton" parent="android:Widget.Material.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:background">@drawable/boton</item>
+        <item name="android:textColor">#0F2A5C</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+</resources>
