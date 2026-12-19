@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -48,7 +49,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -88,6 +88,7 @@ fun WidgetScreen(vm: AppViewModel, now: Long, scene: Scene, padding: PaddingValu
     Column(
         Modifier
             .fillMaxSize()
+            .fadeUnderStatusBar()
             .verticalScroll(rememberScrollState())
             .padding(padding)
             .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -240,7 +241,8 @@ fun WidgetScreen(vm: AppViewModel, now: Long, scene: Scene, padding: PaddingValu
             Spacer(Modifier.height(10.dp))
             Text(stringResource(R.string.ui_poner_nota), style = MaterialTheme.typography.bodySmall, color = TextFaint)
         }
-        Spacer(Modifier.height(8.dp))
+        // Aire extra al final: el último elemento nunca queda bajo la barra inferior.
+        Spacer(Modifier.height(16.dp))
     }
 }
 
@@ -269,7 +271,10 @@ fun WidgetPreview(s: Settings, weather: Weather?, now: Long, scene: Scene, modif
     )
     val z = Fmt.zone(weather)
 
-    BoxWithConstraints(modifier.fillMaxWidth().aspectRatio(2f).clip(shape)) {
+    // Con letra grande o pantalla angosta, la vista previa gana alto para que nada se corte.
+    val ratio = if (isCompactLayout()) 1.6f else 2f
+    BoxWithConstraints(modifier.fillMaxWidth().aspectRatio(ratio).clip(shape)) {
+        val boxWidth = maxWidth
         val wPx = constraints.maxWidth
         val hPx = constraints.maxHeight
         if (s.style != WidgetStyle.MINIMAL) {
@@ -327,7 +332,8 @@ fun WidgetPreview(s: Settings, weather: Weather?, now: Long, scene: Scene, modif
                         }
                     }
                 }
-                Column(horizontalAlignment = Alignment.End) {
+                Spacer(Modifier.width(6.dp))
+                Column(Modifier.widthIn(max = boxWidth * 0.5f), horizontalAlignment = Alignment.End) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         val code = weather?.current?.code ?: 2
                         val isDay = weather?.current?.isDay ?: true
@@ -350,10 +356,17 @@ fun WidgetPreview(s: Settings, weather: Weather?, now: Long, scene: Scene, modif
             if (s.showForecast && weather != null) {
                 val next = weather.hourly.filter { it.time > now }.take(4)
                 if (next.isNotEmpty()) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         next.forEach { h ->
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                PText(Fmt.hourLabel(h.time, z, s.use24h), textStyle, textColor.copy(alpha = 0.85f), 10.sp)
+                            Row(
+                                Modifier.weight(1f),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center,
+                            ) {
+                                PText(
+                                    Fmt.hourLabel(h.time, z, s.use24h), textStyle, textColor.copy(alpha = 0.85f), 10.sp,
+                                    Modifier.weight(1f, fill = false),
+                                )
                                 Spacer(Modifier.width(2.dp))
                                 Image(painterResource(WeatherCodes.icon(h.code, h.isDay)), contentDescription = null, modifier = Modifier.size(16.dp))
                                 PText(WeatherCodes.temp(h.temp, s.fahrenheit), textStyle, textColor, 11.sp)
@@ -366,15 +379,14 @@ fun WidgetPreview(s: Settings, weather: Weather?, now: Long, scene: Scene, modif
     }
 }
 
+/** Texto de la vista previa: se achica solo si no cabe (letra grande, pantalla angosta). */
 @Composable
-private fun PText(text: String, style: TextStyle, color: Color, size: TextUnit) {
-    Text(
+private fun PText(text: String, style: TextStyle, color: Color, size: TextUnit, modifier: Modifier = Modifier) {
+    AutoSizeText(
         text,
-        style = style,
+        modifier = modifier,
+        style = style.copy(fontSize = size, lineHeight = size * 1.12f),
         color = color,
-        fontSize = size,
-        lineHeight = size * 1.12f,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
+        minScale = 0.5f,
     )
 }

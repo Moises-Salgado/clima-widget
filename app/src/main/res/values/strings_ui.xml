@@ -174,6 +174,138 @@
     <string name="ui_version">Versión %1$s</string>
     <string name="ui_acerca_texto">Clima: Open-Meteo (sin clave, gratis). Calidad del aire: Open-Meteo. Sismos: USGS. Hecho en Chile.</string>
 
+    <!-- Detalles (pantalla completa) -->
+    <string name="ui_cerrar">Cerrar</string>
+    <string name="ui_unidad_kmh">km/h</string>
+    <string name="ui_unidad_ugm3">µg/m³</string>
+    <string name="ui_ver_todos">Ver todos (%1$d)</string>
+    <string name="ui_recomendacion">Recomendación</string>
+    <string name="ui_duracion_valor">%1$d h %2$02d min</string>
+    <string name="ui_en_dias">en %1$d días</string>
+    <string name="ui_manana">mañana</string>
+
+    <!-- Viento -->
+    <string name="ui_velocidad">Velocidad</string>
+    <string name="ui_rafagas">Ráfagas</string>
+    <string name="ui_rafagas_valor">Ráfagas %1$d km/h</string>
+    <string name="ui_viento_viene">Viene del %1$s (%2$d°)</string>
+    <string name="ui_beaufort_titulo">Escala de Beaufort</string>
+    <string name="ui_beaufort_fuerza">Fuerza %1$d · %2$s</string>
+    <string name="ui_viento_24h">Viento y ráfagas · próximas 24 h</string>
+    <string name="ui_viento_max_dia">Máximo del día</string>
+    <string name="ui_direccion_dominante">Dirección dominante</string>
+    <string-array name="ui_beaufort_nombres">
+        <item>Calma</item>
+        <item>Aire ligero</item>
+        <item>Brisa ligera</item>
+        <item>Brisa suave</item>
+        <item>Brisa moderada</item>
+        <item>Brisa fresca</item>
+        <item>Brisa fuerte</item>
+        <item>Viento fuerte</item>
+        <item>Temporal</item>
+        <item>Temporal fuerte</item>
+        <item>Temporal duro</item>
+        <item>Temporal muy duro</item>
+        <item>Huracán</item>
+    </string-array>
+    <string-array name="ui_beaufort_efectos">
+        <item>El humo sube en vertical.</item>
+        <item>El humo se inclina; las veletas casi no se mueven.</item>
+        <item>Se siente el viento en la cara y se mueven las hojas.</item>
+        <item>Hojas y ramitas en movimiento constante; las banderas flamean.</item>
+        <item>Se levantan polvo y papeles; se mueven las ramas pequeñas.</item>
+        <item>Se mecen los árboles pequeños; se forman olas en los lagos.</item>
+        <item>Se mueven las ramas grandes; cuesta usar paraguas.</item>
+        <item>Se mueven árboles enteros; cuesta caminar contra el viento.</item>
+        <item>Se quiebran ramas; es muy difícil caminar.</item>
+        <item>Daños leves en techos y letreros.</item>
+        <item>Árboles arrancados y daños importantes.</item>
+        <item>Daños extensos. Quédate bajo techo.</item>
+        <item>Destrucción grave. Sigue las indicaciones de emergencia.</item>
+    </string-array>
+
+    <!-- Humedad -->
+    <string name="ui_punto_rocio">Punto de rocío</string>
+    <string name="ui_sensacion_corta">Sensación</string>
+    <string name="ui_hum_seco">Seco</string>
+    <string name="ui_hum_comodo">Cómodo</string>
+    <string name="ui_hum_humedo">Húmedo</string>
+    <string name="ui_hum_bochornoso">Bochornoso</string>
+    <string name="ui_hum_explica">El punto de rocío dice cuánta agua hay de verdad en el aire: bajo 10° se siente seco, sobre 16° húmedo y sobre 20° bochornoso.</string>
+    <string name="ui_humedad_24h">Humedad · próximas 24 h</string>
+    <string name="ui_humedad_rango">Entre %1$d%% y %2$d%% en las próximas 24 horas.</string>
+
+    <!-- UV -->
+    <string name="ui_uv_hoy">UV por hora · hoy</string>
+    <string name="ui_uv_manana">UV por hora · mañana</string>
+    <string name="ui_uv_hora_max">Máximo a las %1$s (%2$d)</string>
+    <string name="ui_uv_reco_protector">Usa protector solar entre las %1$s y las %2$s.</string>
+    <string name="ui_uv_reco_general">Usa protector solar en las horas centrales del día.</string>
+    <string name="ui_uv_reco_alto">Busca sombra al mediodía y usa gorro y lentes de sol.</string>
+    <string name="ui_uv_reco_bajo">No hace falta protección especial. Con reflejo de agua o nieve, usa lentes de sol.</string>
+
+    <!-- Aire -->
+    <string name="ui_aire_indice_titulo">Índice europeo</string>
+    <string name="ui_contaminantes">Contaminantes</string>
+    <string name="ui_pm25">PM2,5</string>
+    <string name="ui_pm10">PM10</string>
+    <string name="ui_o3">O₃ · ozono</string>
+    <string name="ui_no2">NO₂ · dióxido de nitrógeno</string>
+    <string name="ui_pm25_exp">Partículas finas (humo de leña y vehículos). Llegan hasta los pulmones.</string>
+    <string name="ui_pm10_exp">Partículas gruesas: polvo, polen y ceniza.</string>
+    <string name="ui_o3_exp">Se forma con sol y contaminación; irrita ojos y garganta.</string>
+    <string name="ui_no2_exp">Gas de motores y calefacción; irrita las vías respiratorias.</string>
+    <string name="ui_aire_24h">Calidad del aire · próximas 24 h</string>
+    <string-array name="ui_aire_recos">
+        <item>Aire limpio: ideal para hacer deporte y ventilar la casa.</item>
+        <item>Aire aceptable: puedes hacer tu vida normal.</item>
+        <item>Regular: si eres sensible (asma, niños, personas mayores), baja el ejercicio intenso al aire libre.</item>
+        <item>Mala: evita el ejercicio intenso afuera y ventila poco rato.</item>
+        <item>Muy mala: quédate bajo techo lo más posible y evita encender leña.</item>
+        <item>Pésima: no salgas si no es necesario y mantén las ventanas cerradas.</item>
+    </string-array>
+
+    <!-- Sol -->
+    <string name="ui_duracion_dia">Duración del día</string>
+    <string name="ui_luz_restante">Luz restante</string>
+    <string name="ui_sol_ya_se_puso">El sol ya se puso</string>
+    <string name="ui_sol_aun_no">El sol aún no sale</string>
+    <string name="ui_hora_dorada">Hora dorada</string>
+    <string name="ui_hora_dorada_valor">%1$s–%2$s\n%3$s–%4$s</string>
+    <string name="ui_hora_dorada_nota">Aproximada: la primera hora tras el amanecer y la última antes del atardecer.</string>
+    <string name="ui_amanecer_manana">Amanecer de mañana</string>
+
+    <!-- Luna -->
+    <string name="ui_luna_llena_prox">Próxima luna llena</string>
+    <string name="ui_luna_nueva_prox">Próxima luna nueva</string>
+    <string name="ui_luna_edad">Edad: %1$s días</string>
+    <string name="ui_luna_calendario">Fases · próximos 30 días</string>
+    <string name="ui_luna_sur">Vista desde el hemisferio sur</string>
+    <string name="ui_luna_norte">Vista desde el hemisferio norte</string>
+    <string name="ui_fase_llena">Llena</string>
+    <string name="ui_fase_nueva">Nueva</string>
+    <string name="ui_fase_creciente">C. creciente</string>
+    <string name="ui_fase_menguante">C. menguante</string>
+
+    <!-- Sismos -->
+    <string name="ui_sismo_distancia">A %1$d km de ti</string>
+    <string name="ui_sismo_profundidad">%1$d km de profundidad</string>
+    <string name="ui_sismo_cuando">%1$s · %2$s</string>
+    <string name="ui_sismo_ver">Ver detalle en USGS</string>
+    <string name="ui_sismos_nota">Sismos de los últimos días cerca de ti, según el Servicio Geológico de EE. UU. (USGS).</string>
+
+    <!-- Día -->
+    <string name="ui_dia_temp_hora">Temperatura por hora</string>
+    <string name="ui_dia_lluvia_hora">Probabilidad de lluvia por hora</string>
+    <string name="ui_dia_sin_lluvia">Sin probabilidad de lluvia ese día.</string>
+    <string name="ui_dia_sin_horas">El pronóstico por hora solo cubre las próximas 48 horas.</string>
+    <string name="ui_lluvia">Lluvia</string>
+    <string name="ui_lluvia_mm">%1$s mm en total</string>
+    <string name="ui_viento_max">Viento máximo</string>
+    <string name="ui_uv_max">UV máximo</string>
+    <string name="ui_hora_por_hora">Hora a hora</string>
+
     <!-- Mensajes -->
     <string name="ui_toast_error_actualizar">No se pudo actualizar. Revisa tu conexión o el permiso de ubicación.</string>
     <string name="ui_toast_agrega_favorita">Primero agrega una comuna favorita.</string>

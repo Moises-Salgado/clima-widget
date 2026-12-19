@@ -59,6 +59,21 @@ object Fmt {
         return w.daily.firstOrNull { date(it.date, z) == d } ?: w.daily.firstOrNull()
     }
 
+    private val diaMes: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE d 'de' MMM", locale)
+    private val diaCorto: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE", locale)
+
+    /** "sáb 20 de dic." */
+    fun dayMonth(ms: Long, z: ZoneId): String = Instant.ofEpochMilli(ms).atZone(z).format(diaMes)
+
+    /** "sáb" */
+    fun weekdayShort(ms: Long, z: ZoneId): String = Instant.ofEpochMilli(ms).atZone(z).format(diaCorto).removeSuffix(".")
+
+    /** "14 h 05 min" */
+    fun duration(ctx: Context, seconds: Long): String {
+        val total = (seconds / 60L).coerceAtLeast(0L)
+        return ctx.getString(R.string.ui_duracion_valor, (total / 60L).toInt(), (total % 60L).toInt())
+    }
+
     fun decimal(v: Double, digits: Int = 1): String = String.format(locale, "%." + digits + "f", v)
 
     fun samePlace(a: Place, b: Place): Boolean =

@@ -53,6 +53,7 @@ fun AjustesScreen(vm: AppViewModel, actions: UiActions, padding: PaddingValues) 
     Column(
         Modifier
             .fillMaxSize()
+            .fadeUnderStatusBar()
             .verticalScroll(rememberScrollState())
             .padding(padding)
             .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -212,7 +213,8 @@ fun AjustesScreen(vm: AppViewModel, actions: UiActions, padding: PaddingValues) 
             Spacer(Modifier.height(6.dp))
             Text(stringResource(R.string.ui_acerca_texto), style = MaterialTheme.typography.bodySmall, color = TextFaint)
         }
-        Spacer(Modifier.height(8.dp))
+        // Aire extra al final: el último elemento nunca queda bajo la barra inferior.
+        Spacer(Modifier.height(16.dp))
     }
 
     if (showBgDialog) {

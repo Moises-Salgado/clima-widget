@@ -23,6 +23,12 @@ data class Current(
     val isDay: Boolean,
     val precipitationMm: Double,
     val uv: Double,            // índice UV actual (0 si no hay dato)
+    // v2.1 — detalles (valores por defecto para cachés antiguos)
+    val gustsKmh: Double = 0.0,
+    val dewPoint: Double = 0.0,
+    val pressureHpa: Double = 0.0,
+    val cloudCover: Int = 0,           // %
+    val visibilityKm: Double = -1.0,   // -1 si no hay dato
 )
 
 data class Hour(
@@ -31,6 +37,14 @@ data class Hour(
     val code: Int,
     val precipProb: Int,       // %
     val isDay: Boolean,
+    // v2.1 — para los gráficos de detalle
+    val windKmh: Double = 0.0,
+    val windDirDeg: Int = 0,
+    val gustsKmh: Double = 0.0,
+    val humidity: Int = 0,
+    val uv: Double = 0.0,
+    val feelsLike: Double = temp,
+    val precipMm: Double = 0.0,
 )
 
 data class Day(
@@ -42,12 +56,28 @@ data class Day(
     val uvMax: Double,
     val sunrise: Long,
     val sunset: Long,
+    // v2.1
+    val windMaxKmh: Double = 0.0,
+    val gustMaxKmh: Double = 0.0,
+    val windDirDeg: Int = 0,
+    val precipSumMm: Double = 0.0,
+    val daylightSec: Double = 0.0,
 )
 
 data class Air(
     val aqi: Int,              // índice europeo (0 bueno … 100+ muy malo)
     val pm25: Double,
     val pm10: Double,
+    // v2.1
+    val o3: Double = 0.0,      // µg/m³
+    val no2: Double = 0.0,     // µg/m³
+    val hourly: List<AirHour> = emptyList(),   // próximas 24 h
+)
+
+data class AirHour(
+    val time: Long,
+    val aqi: Int,
+    val pm25: Double,
 )
 
 data class Quake(

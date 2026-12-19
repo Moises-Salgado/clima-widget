@@ -3,6 +3,7 @@ package cl.moises.climawidget.data
 import android.content.Context
 import android.util.AtomicFile
 import cl.moises.climawidget.core.Air
+import cl.moises.climawidget.core.AirHour
 import cl.moises.climawidget.core.Current
 import cl.moises.climawidget.core.Day
 import cl.moises.climawidget.core.Hour
@@ -182,10 +183,14 @@ object WeatherRepository {
     private fun fetchForecast(lat: Double, lon: Double, now: Long): Forecast {
         val url = FORECAST_URL + "?" + coords(lat, lon) +
             "&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m," +
-            "wind_direction_10m,weather_code,is_day,precipitation,uv_index" +
-            "&hourly=temperature_2m,weather_code,precipitation_probability,is_day" +
+            "wind_direction_10m,weather_code,is_day,precipitation,uv_index," +
+            "wind_gusts_10m,dew_point_2m,pressure_msl,surface_pressure,cloud_cover,visibility" +
+            "&hourly=temperature_2m,weather_code,precipitation_probability,is_day," +
+            "wind_speed_10m,wind_direction_10m,wind_gusts_10m,relative_humidity_2m,uv_index," +
+            "apparent_temperature,precipitation" +
             "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max," +
-            "uv_index_max,sunrise,sunset" +
+            "uv_index_max,sunrise,sunset,wind_speed_10m_max,wind_gusts_10m_max," +
+            "wind_direction_10m_dominant,precipitation_sum,daylight_duration" +
             "&timezone=auto&timeformat=unixtime&forecast_days=7&forecast_hours=48"
         val root = Http.getJson(url)
 
@@ -202,6 +207,14 @@ object WeatherRepository {
             isDay = c.optI("is_day", 1) == 1,
             precipitationMm = c.optD("precipitation"),
             uv = c.optD("uv_index"),
+            gustsKmh = c.optD("wind_gusts_10m"),
+            dewPoint = c.optD("dew_point_2m"),
+            pressureHpa = c.optD("pressure_msl", c.optD("surface_pressure")),
+            cloudCover = c.optD("cloud_cover").roundToInt(),
+            visibilityKm = if (c.isNull("visibility")) -1.0 else {
+                val m = c.optD("visibility", -1.0)
+                if (m < 0.0) -1.0 else m / 1000.0
+            },
         )
 
         val hourly = ArrayList<Hour>()
@@ -211,17 +224,32 @@ object WeatherRepository {
             val codes = h.optJSONArray("weather_code")
             val probs = h.optJSONArray("precipitation_probability")
             val days = h.optJSONArray("is_day")
+            val winds = h.optJSONArray("wind_speed_10m")
+            val dirs = h.optJSONArray("wind_direction_10m")
+            val gusts = h.optJSONArray("wind_gusts_10m")
+            val hums = h.optJSONArray("relative_humidity_2m")
+            val uvs = h.optJSONArray("uv_index")
+            val feels = h.optJSONArray("apparent_temperature")
+            val precs = h.optJSONArray("precipitation")
             val n = times?.length() ?: 0
             for (i in 0 until n) {
                 val t = times.lAt(i) * 1000L
                 if (t + HOUR_MS <= now) continue // solo desde la hora en curso
                 if (temps == null || i >= temps.length() || temps.isNull(i)) continue
+                val hTemp = temps.dAt(i)
                 hourly += Hour(
                     time = t,
-                    temp = temps.dAt(i),
+                    temp = hTemp,
                     code = codes.iAt(i),
                     precipProb = probs.iAt(i),
                     isDay = days.iAt(i, 1) == 1,
+                    windKmh = winds.dAt(i),
+                    windDirDeg = dirs.dAt(i).roundToInt(),
+                    gustsKmh = gusts.dAt(i),
+                    humidity = hums.dAt(i).roundToInt(),
+                    uv = uvs.dAt(i),
+                    feelsLike = feels.dAt(i, hTemp),
+                    precipMm = precs.dAt(i),
                 )
             }
         }
@@ -236,6 +264,11 @@ object WeatherRepository {
             val uvs = d.optJSONArray("uv_index_max")
             val rises = d.optJSONArray("sunrise")
             val sets = d.optJSONArray("sunset")
+            val windMaxs = d.optJSONArray("wind_speed_10m_max")
+            val gustMaxs = d.optJSONArray("wind_gusts_10m_max")
+            val domDirs = d.optJSONArray("wind_direction_10m_dominant")
+            val precSums = d.optJSONArray("precipitation_sum")
+            val daylights = d.optJSONArray("daylight_duration")
             val n = times?.length() ?: 0
             for (i in 0 until n) {
                 if (maxs == null || i >= maxs.length() || maxs.isNull(i)) continue
@@ -248,6 +281,11 @@ object WeatherRepository {
                     uvMax = uvs.dAt(i),
                     sunrise = rises.lAt(i) * 1000L,
                     sunset = sets.lAt(i) * 1000L,
+                    windMaxKmh = windMaxs.dAt(i),
+                    gustMaxKmh = gustMaxs.dAt(i),
+                    windDirDeg = domDirs.dAt(i).roundToInt(),
+                    precipSumMm = precSums.dAt(i),
+                    daylightSec = daylights.dAt(i),
                 )
             }
         }
@@ -259,16 +297,40 @@ object WeatherRepository {
     // ---------------------------------------------------------------- calidad del aire
 
     private fun fetchAir(lat: Double, lon: Double): Air? = try {
-        val url = AIR_URL + "?" + coords(lat, lon) + "&current=european_aqi,pm2_5,pm10&timezone=auto"
-        val c = Http.getJson(url).optJSONObject("current")
+        val url = AIR_URL + "?" + coords(lat, lon) +
+            "&current=european_aqi,pm2_5,pm10,ozone,nitrogen_dioxide" +
+            "&hourly=european_aqi,pm2_5&forecast_hours=24&timezone=auto&timeformat=unixtime"
+        val root = Http.getJson(url)
+        val c = root.optJSONObject("current")
         if (c == null || c.isNull("european_aqi")) null
         else Air(
             aqi = c.optD("european_aqi").roundToInt(),
             pm25 = c.optD("pm2_5"),
             pm10 = c.optD("pm10"),
+            o3 = c.optD("ozone"),
+            no2 = c.optD("nitrogen_dioxide"),
+            hourly = parseAirHourly(root.optJSONObject("hourly"), System.currentTimeMillis()),
         )
     } catch (e: Exception) {
         null
+    }
+
+    /** Próximas 24 h de índice europeo y PM2.5; se omiten las horas sin índice. Nunca lanza. */
+    private fun parseAirHourly(h: JSONObject?, now: Long): List<AirHour> {
+        if (h == null) return emptyList()
+        val times = h.optJSONArray("time") ?: return emptyList()
+        val aqis = h.optJSONArray("european_aqi")
+        val pms = h.optJSONArray("pm2_5")
+        val list = ArrayList<AirHour>()
+        for (i in 0 until times.length()) {
+            if (times.isNull(i)) continue
+            val t = times.lAt(i) * 1000L
+            if (t + HOUR_MS <= now) continue // solo desde la hora en curso
+            if (aqis == null || i >= aqis.length() || aqis.isNull(i)) continue
+            list += AirHour(time = t, aqi = aqis.dAt(i).roundToInt(), pm25 = pms.dAt(i))
+            if (list.size >= 24) break
+        }
+        return list
     }
 
     // ---------------------------------------------------------------- sismos

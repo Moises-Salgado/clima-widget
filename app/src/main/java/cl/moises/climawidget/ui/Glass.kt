@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -157,8 +158,12 @@ fun GlassChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Mo
 /** Fila de chips de una sola elección, desplazable si no cabe. */
 @Composable
 fun ChipRow(options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
+    val scroll = rememberScrollState()
     Row(
-        modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        modifier
+            .fillMaxWidth()
+            .horizontalFadingEdges(edge = 20.dp, showStart = { scroll.value > 0 }, showEnd = { scroll.value < scroll.maxValue })
+            .horizontalScroll(scroll),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         options.forEachIndexed { i, label -> GlassChip(label, i == selected, { onSelect(i) }) }
@@ -322,10 +327,14 @@ fun Swatch(color: Int, selected: Boolean, onClick: () -> Unit, size: Dp = 38.dp)
 @Composable
 fun ColorPalette(colors: List<Int>, selected: Int, onPick: (Int) -> Unit) {
     val all = if (colors.contains(selected)) colors else listOf(selected) + colors
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        all.chunked(6).forEach { row ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                row.forEach { c -> Swatch(c, c == selected, { onPick(c) }) }
+    // Tantos círculos por fila como quepan (pantallas angostas: 4 o 5; anchas: hasta 8).
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val perRow = ((maxWidth + 10.dp) / 48.dp).toInt().coerceIn(3, 8)
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            all.chunked(perRow).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    row.forEach { c -> Swatch(c, c == selected, { onPick(c) }) }
+                }
             }
         }
     }

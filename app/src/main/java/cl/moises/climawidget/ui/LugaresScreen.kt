@@ -95,6 +95,7 @@ fun LugaresScreen(vm: AppViewModel, actions: UiActions, padding: PaddingValues) 
     Column(
         Modifier
             .fillMaxSize()
+            .fadeUnderStatusBar()
             .verticalScroll(rememberScrollState())
             .padding(padding)
             .imePadding()
@@ -221,7 +222,8 @@ fun LugaresScreen(vm: AppViewModel, actions: UiActions, padding: PaddingValues) 
                 }
             }
         }
-        Spacer(Modifier.height(8.dp))
+        // Aire extra al final: el último elemento nunca queda bajo la barra inferior.
+        Spacer(Modifier.height(16.dp))
     }
 }
 

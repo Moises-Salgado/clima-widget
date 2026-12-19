@@ -24,26 +24,31 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelProvider
 import cl.moises.climawidget.R
@@ -172,11 +177,19 @@ fun ClimaApp(vm: AppViewModel, actions: UiActions) {
     val weather = vm.weather
     val scene: Scene = remember(weather, now) { SceneFactory.from(weather, now) }
     var tab by rememberSaveable { mutableIntStateOf(0) }
+    // Detalle abierto a pantalla completa (null = ninguno).
+    var detail by rememberSaveable { mutableStateOf<String?>(null) }
     // Al cambiar de pestaña el cielo se desliza un poco (parallax).
     val parallax by animateFloatAsState(
         targetValue = if (vm.settings.wallpaperParallax) tab / 3f else 0.5f,
         animationSpec = tween(700),
         label = "parallax",
+    )
+    // Con un detalle abierto, la pantalla de abajo se desvanece y queda solo el cielo.
+    val baseAlpha by animateFloatAsState(
+        targetValue = if (detail != null) 0f else 1f,
+        animationSpec = tween(320),
+        label = "base",
     )
 
     Box(Modifier.fillMaxSize()) {
@@ -187,20 +200,25 @@ fun ClimaApp(vm: AppViewModel, actions: UiActions) {
                 .fillMaxSize()
                 .background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.10f), Color.Black.copy(alpha = 0.05f), Color.Black.copy(alpha = 0.32f)))),
         )
-        Scaffold(
-            containerColor = Color.Transparent,
-            contentColor = Color.White,
-            bottomBar = { GlassNavBar(tab) { tab = it } },
-        ) { padding: PaddingValues ->
-            Crossfade(targetState = tab, label = "pestana") { t ->
-                when (t) {
-                    0 -> HoyScreen(vm = vm, actions = actions, now = now, padding = padding, onGoTab = { tab = it })
-                    1 -> WidgetScreen(vm = vm, now = now, scene = scene, padding = padding)
-                    2 -> LugaresScreen(vm = vm, actions = actions, padding = padding)
-                    else -> AjustesScreen(vm = vm, actions = actions, padding = padding)
+        Box(Modifier.fillMaxSize().graphicsLayer { alpha = baseAlpha }) {
+            Scaffold(
+                containerColor = Color.Transparent,
+                contentColor = Color.White,
+                bottomBar = { GlassNavBar(tab) { tab = it } },
+            ) { padding: PaddingValues ->
+                Crossfade(targetState = tab, label = "pestana") { t ->
+                    when (t) {
+                        0 -> HoyScreen(vm = vm, actions = actions, now = now, padding = padding, onGoTab = { tab = it }, onOpenDetail = { detail = it })
+                        1 -> WidgetScreen(vm = vm, now = now, scene = scene, padding = padding)
+                        2 -> LugaresScreen(vm = vm, actions = actions, padding = padding)
+                        else -> AjustesScreen(vm = vm, actions = actions, padding = padding)
+                    }
                 }
             }
         }
+        DetailHost(key = detail, vm = vm, now = now, onClose = { detail = null })
+        // Franja oscura bajo la hora y la batería: siempre legibles.
+        StatusBarScrim(Modifier.align(Alignment.TopCenter))
     }
 }
 
@@ -214,9 +232,15 @@ private fun GlassNavBar(selected: Int, onSelect: (Int) -> Unit) {
     )
     NavigationBar(
         modifier = Modifier
-            .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.16f), Color.White.copy(alpha = 0.08f))))
+            // Vidrio ahumado ~75–85 % opaco: lo que pasa por debajo no se mezcla con las pestañas.
+            .background(Brush.verticalGradient(listOf(Color(0xFF22324F).copy(alpha = 0.76f), Color(0xFF121D33).copy(alpha = 0.86f))))
             .drawBehind {
-                drawLine(Color.White.copy(alpha = 0.3f), Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = 1.dp.toPx())
+                val sheen = size.height * 0.45f
+                drawRect(
+                    brush = Brush.verticalGradient(0f to Color.White.copy(alpha = 0.10f), 1f to Color.Transparent, startY = 0f, endY = sheen),
+                    size = Size(size.width, sheen),
+                )
+                drawLine(Color.White.copy(alpha = 0.34f), Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = 1.dp.toPx())
             },
         containerColor = Color.Transparent,
         contentColor = Color.White,
@@ -227,7 +251,14 @@ private fun GlassNavBar(selected: Int, onSelect: (Int) -> Unit) {
                 selected = i == selected,
                 onClick = { onSelect(i) },
                 icon = { TabIcon(i) },
-                label = { Text(label) },
+                label = {
+                    AutoSizeText(
+                        label,
+                        style = LocalTextStyle.current,
+                        textAlign = TextAlign.Center,
+                        minScale = 0.7f,
+                    )
+                },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = OnAccent,
                     selectedTextColor = Color.White,
