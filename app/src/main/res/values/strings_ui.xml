@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de la app (módulo ui). -->
+<resources>
+    <!-- Pestañas -->
+    <string name="ui_tab_hoy">Hoy</string>
+    <string name="ui_tab_widget">Widget</string>
+    <string name="ui_tab_lugares">Lugares</string>
+    <string name="ui_tab_ajustes">Ajustes</string>
+
+    <!-- Tiempos -->
+    <string name="ui_hoy">Hoy</string>
+    <string name="ui_ahora">Ahora</string>
+    <string name="ui_hace_recien">recién</string>
+    <string name="ui_hace_min">hace %1$d min</string>
+    <string name="ui_hace_h">hace %1$d h</string>
+    <string name="ui_hace_un_dia">hace 1 día</string>
+    <string name="ui_hace_dias">hace %1$d días</string>
+    <string-array name="ui_dias_cortos">
+        <item>Lun</item>
+        <item>Mar</item>
+        <item>Mié</item>
+        <item>Jue</item>
+        <item>Vie</item>
+        <item>Sáb</item>
+        <item>Dom</item>
+    </string-array>
+
+    <!-- Hoy -->
+    <string name="ui_tu_ubicacion">Tu ubicación</string>
+    <string name="ui_badge_gps">GPS</string>
+    <string name="ui_badge_favorita">Favorita</string>
+    <string name="ui_estado_actualizado">Actualizado %1$s</string>
+    <string name="ui_estado_sin_conexion">Sin conexión · actualizado %1$s</string>
+    <string name="ui_actualizar">Actualizar</string>
+    <string name="ui_permiso_titulo">Activa tu ubicación</string>
+    <string name="ui_permiso_texto">Para mostrarte el clima de la comuna donde estás, Clima Aquí necesita saber tu ubicación. No se guarda ni se comparte con nadie.</string>
+    <string name="ui_permiso_boton">Permitir ubicación</string>
+    <string name="ui_permiso_elegir">Mejor elijo una comuna</string>
+    <string name="ui_cargando">Buscando el clima…</string>
+    <string name="ui_sin_datos">Aún no hay datos del clima</string>
+    <string name="ui_sin_datos_ayuda">Desliza hacia abajo o toca ↻ para actualizar.</string>
+    <string name="ui_sensacion">Sensación %1$s</string>
+    <string name="ui_sensacion_maxmin">Sensación %1$s · Máx. %2$s · Mín. %3$s</string>
+    <string name="ui_proximas_24h">Próximas 24 horas</string>
+    <string name="ui_proximos_7_dias">Próximos 7 días</string>
+    <string name="ui_porcentaje">%1$d%%</string>
+    <string name="ui_viento">Viento</string>
+    <string name="ui_kmh">%1$d km/h</string>
+    <string name="ui_viento_desde">Desde el %1$s</string>
+    <string name="ui_humedad">Humedad</string>
+    <string name="ui_precipitacion">%1$s mm de lluvia ahora</string>
+    <string name="ui_uv">Índice UV</string>
+    <string name="ui_uv_max_hoy">Máximo hoy: %1$d</string>
+    <string name="ui_aire">Calidad del aire</string>
+    <string name="ui_sin_dato">Sin dato por ahora</string>
+    <string name="ui_aire_pm25">PM2,5: %1$s µg/m³</string>
+    <string name="ui_aire_indice">Índice europeo: %1$d</string>
+    <string name="ui_sol">Sol</string>
+    <string name="ui_amanecer">Amanecer</string>
+    <string name="ui_atardecer">Atardecer</string>
+    <string name="ui_luna">Luna</string>
+    <string name="ui_iluminacion">Iluminada al %1$d%%</string>
+    <string name="ui_sismos_titulo">Sismos recientes</string>
+    <string name="ui_sin_sismos">Sin sismos cercanos en los últimos 3 días</string>
+    <string name="ui_sismo_detalle">A %1$d km · %2$s · %3$d km de profundidad</string>
+    <string name="ui_fuentes">Clima y aire: Open-Meteo · Sismos: USGS</string>
+    <string name="ui_hint_todo_el_tiempo">Para que el widget siga tu comuna con la app cerrada, permite la ubicación «todo el tiempo». Toca para ver cómo.</string>
+
+    <!-- Widget -->
+    <string name="ui_widget_titulo">Tu widget</string>
+    <string name="ui_widget_preview_nota">Vista previa del widget mediano sobre un fondo de ejemplo. Los cambios se guardan al tiro.</string>
+    <string name="ui_estilo">Estilo</string>
+    <string name="ui_estilo_vidrio">Vidrio</string>
+    <string name="ui_estilo_solido">Sólido</string>
+    <string name="ui_estilo_minimal">Minimalista</string>
+    <string name="ui_fondo">Fondo</string>
+    <string name="ui_fondo_dinamico">Dinámico según el clima</string>
+    <string name="ui_fondo_color">Color propio</string>
+    <string name="ui_color_fondo">Color de fondo</string>
+    <string name="ui_opacidad">Opacidad</string>
+    <string name="ui_esquinas">Esquinas</string>
+    <string name="ui_dp">%1$d dp</string>
+    <string name="ui_colores_letra">Colores y letra</string>
+    <string name="ui_color_acento">Color de acento</string>
+    <string name="ui_color_texto">Color del texto</string>
+    <string name="ui_texto_blanco">Blanco</string>
+    <string name="ui_texto_negro">Negro</string>
+    <string name="ui_texto_acento">Acento</string>
+    <string name="ui_letra">Letra</string>
+    <string name="ui_letra_light">Liviana</string>
+    <string name="ui_letra_normal">Normal</string>
+    <string name="ui_letra_negrita">Negrita</string>
+    <string name="ui_letra_condensada">Condensada</string>
+    <string name="ui_mostrar">Qué mostrar</string>
+    <string name="ui_formato_24h">Formato 24 horas</string>
+    <string name="ui_fahrenheit">Grados Fahrenheit (°F)</string>
+    <string name="ui_mostrar_fecha">Mostrar la fecha</string>
+    <string name="ui_mostrar_maxmin">Mostrar máxima y mínima</string>
+    <string name="ui_mostrar_pronostico">Mostrar pronóstico</string>
+    <string name="ui_mostrar_pronostico_sub">Próximas horas o días en los widgets mediano y grande</string>
+    <string name="ui_mostrar_comuna">Mostrar la comuna</string>
+    <string name="ui_maxmin_corto">↑%1$s ↓%2$s</string>
+    <string name="ui_poner_titulo">Poner en el inicio</string>
+    <string name="ui_poner_chico">Poner widget chico</string>
+    <string name="ui_poner_mediano">Poner widget mediano</string>
+    <string name="ui_poner_grande">Poner widget grande</string>
+    <string name="ui_poner_nota">Si tu teléfono no muestra el aviso, mantén presionado el inicio → Widgets → Clima Aquí.</string>
+
+    <!-- Lugares -->
+    <string name="ui_lugares_titulo">Lugares</string>
+    <string name="ui_usar_gps">Usar mi ubicación (GPS)</string>
+    <string name="ui_gps_sub">El clima sigue a la comuna donde estés</string>
+    <string name="ui_gps_estas_en">Ahora estás en %1$s</string>
+    <string name="ui_gps_sin_permiso">Falta el permiso de ubicación</string>
+    <string name="ui_gps_apagado">Usando la comuna fija: %1$s</string>
+    <string name="ui_buscar_comuna">Buscar comuna</string>
+    <string name="ui_buscar_hint">Ej.: Hualpén, Talcahuano…</string>
+    <string name="ui_borrar">Borrar</string>
+    <string name="ui_sin_resultados">No encontré comunas con ese nombre.</string>
+    <string name="ui_favoritas">Comunas favoritas</string>
+    <string name="ui_favoritas_ayuda">Toca una para usarla como lugar fijo.</string>
+    <string name="ui_sin_favoritas">Aún no tienes favoritas. Búscalas arriba y tócalas para agregarlas.</string>
+    <string name="ui_quitar">Quitar</string>
+    <string name="ui_chile">Chile</string>
+    <string name="ui_en_uso">En uso · %1$s</string>
+
+    <!-- Ajustes -->
+    <string name="ui_ajustes_titulo">Ajustes</string>
+    <string name="ui_avisos">Avisos</string>
+    <string name="ui_avisos_sin_permiso">Las notificaciones están desactivadas, así que los avisos no te llegarán.</string>
+    <string name="ui_permitir_notificaciones">Permitir notificaciones</string>
+    <string name="ui_aviso_lluvia">Lluvia próxima</string>
+    <string name="ui_aviso_lluvia_sub">Te aviso si va a llover en la próxima hora</string>
+    <string name="ui_aviso_uv">UV alto</string>
+    <string name="ui_aviso_uv_sub">Cuando el sol pegue fuerte: usa bloqueador</string>
+    <string name="ui_aviso_helada">Helada</string>
+    <string name="ui_aviso_helada_sub">Si se esperan temperaturas bajo cero</string>
+    <string name="ui_aviso_matinal">Resumen matinal</string>
+    <string name="ui_aviso_matinal_sub">El clima del día, cada mañana</string>
+    <string name="ui_hora_resumen">Hora del resumen</string>
+    <string name="ui_hora_formato">%1$d:00</string>
+    <string name="ui_aviso_sismos">Sismos cercanos</string>
+    <string name="ui_aviso_sismos_sub">Temblores sobre la magnitud y dentro de la distancia elegidas</string>
+    <string name="ui_magnitud_minima">Magnitud mínima</string>
+    <string name="ui_magnitud_formato">M %1$s</string>
+    <string name="ui_radio">Distancia máxima</string>
+    <string name="ui_km_formato">%1$d km</string>
+    <string name="ui_fondo_animado">Fondo animado</string>
+    <string name="ui_fondo_activo">Activo en tu pantalla de inicio</string>
+    <string name="ui_fondo_inactivo">Todavía no es tu fondo de pantalla</string>
+    <string name="ui_usar_fondo">Usar como fondo de pantalla</string>
+    <string name="ui_fluidez">Fluidez</string>
+    <string name="ui_fps_30">30 fps · ahorra batería</string>
+    <string name="ui_fps_60">60 fps · más fluido</string>
+    <string name="ui_parallax">Efecto de profundidad</string>
+    <string name="ui_parallax_sub">El cielo se mueve un poco al deslizar entre pantallas</string>
+    <string name="ui_reloj_fondo">Mostrar reloj en el fondo</string>
+    <string name="ui_permisos">Permisos</string>
+    <string name="ui_perm_ubicacion">Ubicación</string>
+    <string name="ui_perm_ubicacion_sub">Para saber en qué comuna estás</string>
+    <string name="ui_perm_siempre">Ubicación todo el tiempo</string>
+    <string name="ui_perm_siempre_sub">Para actualizar el widget con la app cerrada</string>
+    <string name="ui_perm_notificaciones">Notificaciones</string>
+    <string name="ui_perm_notificaciones_sub">Para los avisos de lluvia, UV, helada y sismos</string>
+    <string name="ui_permitir">Permitir</string>
+    <string name="ui_primero_ubicacion">Primero permite la ubicación</string>
+    <string name="ui_concedido">Concedido</string>
+    <string name="ui_abrir_ajustes_app">Abrir ajustes de la app</string>
+    <string name="ui_abrir_ajustes">Abrir ajustes</string>
+    <string name="ui_ahora_no">Ahora no</string>
+    <string name="ui_dialogo_siempre_titulo">Ubicación todo el tiempo</string>
+    <string name="ui_dialogo_siempre_texto">Android solo deja activarlo desde los ajustes. En la pantalla que se abre toca Permisos → Ubicación → «Permitir todo el tiempo» y vuelve a Clima Aquí.</string>
+    <string name="ui_acerca">Acerca de</string>
+    <string name="ui_version">Versión %1$s</string>
+    <string name="ui_acerca_texto">Clima: Open-Meteo (sin clave, gratis). Calidad del aire: Open-Meteo. Sismos: USGS. Hecho en Chile.</string>
+
+    <!-- Mensajes -->
+    <string name="ui_toast_error_actualizar">No se pudo actualizar. Revisa tu conexión o el permiso de ubicación.</string>
+    <string name="ui_toast_agrega_favorita">Primero agrega una comuna favorita.</string>
+    <string name="ui_toast_agregada">%1$s agregada a favoritas. Tócala para usarla.</string>
+    <string name="ui_toast_ya_favorita">%1$s ya está en tus favoritas.</string>
+    <string name="ui_toast_widget_manual">Mantén presionado el inicio → Widgets → Clima Aquí</string>
+    <string name="ui_toast_fondo_error">Tu teléfono no permite abrir el selector. Ve a Fondo de pantalla → Fondos animados → Clima Aquí.</string>
+    <string name="ui_toast_permiso_ajustes">Activa el permiso en Permisos dentro de los ajustes de la app.</string>
+    <string name="ui_toast_permitir_siempre">Permisos → Ubicación → «Permitir todo el tiempo»</string>
+</resources>

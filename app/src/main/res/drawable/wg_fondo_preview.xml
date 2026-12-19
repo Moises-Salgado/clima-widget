@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fondo de vista previa y de la primera carga (antes de que el widget dibuje su cielo). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="270" android:startColor="#D94FA6EC" android:endColor="#D92C69BD" />
+    <corners android:radius="@dimen/wg_radio" />
+    <stroke android:width="1.5dp" android:color="#73FFFFFF" />
+</shape>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos del módulo fondo animado (prefijo wp_) -->
+<resources>
+    <string name="wp_descripcion">Cielo animado según el clima y la hora de tu comuna: sol brillante, nubes en movimiento, lluvia, tormenta con relámpagos, niebla, nieve, estrellas y la luna en su fase real.</string>
+</resources>

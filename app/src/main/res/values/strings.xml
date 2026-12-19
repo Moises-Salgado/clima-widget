@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Textos compartidos. Cada módulo pone los suyos en values/strings_<modulo>.xml -->
 <resources>
     <string name="app_name">Clima Aquí</string>
-    <string name="widget_name">Hora y clima</string>
-    <string name="widget_descripcion">Hora, fecha y clima de la comuna donde estás, por GPS</string>
-    <string name="permitir">Permitir ubicación</string>
-    <string name="permitir_siempre">Permitir ubicación todo el tiempo</string>
-    <string name="actualizar">Actualizar ahora</string>
-    <string name="poner_widget">Poner el widget en el inicio</string>
+    <string name="widget_chico">Clima chico</string>
+    <string name="widget_mediano">Hora y clima</string>
+    <string name="widget_grande">Clima grande</string>
+    <string name="wallpaper_nombre">Cielo de Clima Aquí</string>
 </resources>

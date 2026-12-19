@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estilos de texto del widget (RemoteViews no permite cambiar sombra ni letra en código). -->
+<resources>
+    <style name="WgTexto" parent="">
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="android:shadowColor">#80000000</item>
+        <item name="android:shadowDx">0</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">3</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">@dimen/wg_texto</item>
+    </style>
+
+    <style name="WgTextoSec" parent="WgTexto">
+        <item name="android:textColor">#D9FFFFFF</item>
+    </style>
+
+    <!-- Línea de alto fijo que achica la letra si no cabe (fecha, comuna). -->
+    <style name="WgLineaAuto" parent="WgTextoSec">
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">@dimen/wg_texto_linea_min</item>
+        <item name="android:autoSizeMaxTextSize">@dimen/wg_texto_linea_max</item>
+        <item name="android:autoSizeStepGranularity">1dp</item>
+    </style>
+
+    <!-- Hora: ocupa su caja y elige el tamaño más grande que cabe. -->
+    <style name="WgHora" parent="WgTexto">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:ellipsize">none</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">@dimen/wg_hora_min</item>
+        <item name="android:autoSizeMaxTextSize">@dimen/wg_hora_max</item>
+        <item name="android:autoSizeStepGranularity">1dp</item>
+        <item name="android:format24Hour">@string/wg_formato_hora</item>
+        <item name="android:format12Hour">@string/wg_formato_hora</item>
+    </style>
+
+    <style name="WgHoraChico" parent="WgHora">
+        <item name="android:autoSizeMaxTextSize">@dimen/wg_hora_max_chico</item>
+    </style>
+
+    <style name="WgTemp" parent="WgTexto">
+        <item name="android:textColor">#FFFFD45C</item>
+        <item name="android:fontFamily">sans-serif-light</item>
+        <item name="android:textSize">@dimen/wg_temp</item>
+    </style>
+
+    <style name="WgBoton">
+        <item name="android:layout_width">@dimen/wg_boton</item>
+        <item name="android:layout_height">@dimen/wg_boton</item>
+        <item name="android:padding">@dimen/wg_boton_pad</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:src">@drawable/ic_actualizar</item>
+        <item name="android:background">@drawable/wg_boton</item>
+        <item name="android:contentDescription">@string/wg_actualizar</item>
+    </style>
+</resources>

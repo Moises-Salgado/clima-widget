@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícono de notificación: nube con sol, monocromo blanco (el sistema usa solo el canal alfa). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Sol asomando arriba a la derecha -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M16,2.5a4.5,4.5 0,1 1,0 9a4.5,4.5 0,1 1,0 -9z" />
+    <!-- Nube -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M18.5,12.2C17.95,9.5 15.6,7.5 12.8,7.5c-2.25,0 -4.2,1.28 -5.17,3.15C5.3,10.9 3.5,12.87 3.5,15.25c0,2.62 2.13,4.75 4.75,4.75h10c2.07,0 3.75,-1.68 3.75,-3.75c0,-1.98 -1.54,-3.6 -3.5,-3.75z" />
+</vector>

@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Manifiesto compartido: lo mantiene el orquestador. Los nombres de clases son parte del contrato. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <!-- Para que el widget actualice tu comuna aunque la app esté cerrada -->
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <uses-feature android:name="android.software.live_wallpaper" android:required="false" />
 
     <application
         android:allowBackup="true"
@@ -16,25 +19,64 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Clima">
 
+        <!-- App (módulo ui) -->
         <activity
-            android:name=".MainActivity"
-            android:exported="true">
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
+        <!-- Widgets (módulo widget). ClimaWidgetProvider conserva su nombre para no perder los widgets ya puestos. -->
         <receiver
             android:name=".ClimaWidgetProvider"
             android:exported="false"
-            android:label="@string/widget_name">
+            android:label="@string/widget_mediano">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/clima_widget_info" />
+                android:resource="@xml/widget_mediano_info" />
         </receiver>
+        <receiver
+            android:name=".widget.WidgetChicoProvider"
+            android:exported="false"
+            android:label="@string/widget_chico">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_chico_info" />
+        </receiver>
+        <receiver
+            android:name=".widget.WidgetGrandeProvider"
+            android:exported="false"
+            android:label="@string/widget_grande">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_grande_info" />
+        </receiver>
+
+        <!-- Fondo de pantalla animado (módulo wallpaper) -->
+        <service
+            android:name=".wallpaper.ClimaWallpaperService"
+            android:exported="true"
+            android:label="@string/wallpaper_nombre"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/clima_wallpaper" />
+        </service>
     </application>
 </manifest>

@@ -24,7 +24,19 @@ jobs:
           gradle-version: "8.7"
 
       - name: Compilar
-        run: gradle assembleDebug --no-daemon --stacktrace
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle assembleDebug --no-daemon --console=plain 2>&1 | tee build.log
+
+      - name: Mostrar errores de compilación
+        if: failure()
+        shell: bash
+        run: |
+          grep -E '^e: |error:|ERROR:|What went wrong|AAPT|Unresolved|> ' build.log | head -n 80 > errores.txt || true
+          msg=$(sed -e 's/%/%25/g' errores.txt | awk 'BEGIN{ORS="%0A"} {print}')
+          echo "::error title=Errores de compilacion::${msg}"
+          { echo '```'; cat errores.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Nombrar la APK
         run: cp app/build/outputs/apk/debug/app-debug.apk ClimaAqui.apk
@@ -37,7 +49,7 @@ jobs:
       - name: Publicar en Releases (para descargarla desde el teléfono)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Clima Aquí 1.0.${{ github.run_number }}
-          body: Descarga ClimaAqui.apk en el teléfono e instálala.
+          tag_name: v2.0.${{ github.run_number }}
+          name: Clima Aquí 2.0.${{ github.run_number }}
+          body: Descarga ClimaAqui.apk en el teléfono e instálala encima de la versión anterior.
           files: ClimaAqui.apk

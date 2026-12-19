@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos del módulo widget (prefijo wg_). -->
+<resources>
+    <string name="wg_desc_chico">Hora, temperatura y comuna en un cuadro pequeño.</string>
+    <string name="wg_desc_mediano">Hora, fecha, comuna y clima actual. Si lo agrandas, muestra las próximas horas.</string>
+    <string name="wg_desc_grande">Todo el clima: próximas horas, 5 días, viento, humedad, UV y calidad del aire.</string>
+
+    <string name="wg_actualizar">Actualizar</string>
+    <string name="wg_ubicacion">Ubicación</string>
+    <string name="wg_sin_datos">Toca para configurar</string>
+    <string name="wg_sin_temp">--°</string>
+    <string name="wg_sin_estado">Sin datos</string>
+    <string name="wg_sin_valor">--</string>
+    <string name="wg_hoy">Hoy</string>
+    <string name="wg_max_min">↑%1$s ↓%2$s</string>
+    <string name="wg_hora_24">%1$d h</string>
+    <string name="wg_hora_am">%1$d am</string>
+    <string name="wg_hora_pm">%1$d pm</string>
+    <string name="wg_viento_valor">%1$d km/h</string>
+    <string name="wg_viento">Viento %1$s</string>
+    <string name="wg_humedad">Humedad</string>
+    <string name="wg_uv">UV %1$s</string>
+    <string name="wg_aire">Aire</string>
+    <string name="wg_formato_fecha" translatable="false">EEEE d \'de\' MMMM</string>
+    <string name="wg_formato_hora" translatable="false">HH:mm</string>
+
+    <string-array name="wg_dias_cortos">
+        <item>Lun</item>
+        <item>Mar</item>
+        <item>Mié</item>
+        <item>Jue</item>
+        <item>Vie</item>
+        <item>Sáb</item>
+        <item>Dom</item>
+    </string-array>
+
+    <!-- Textos de ejemplo para la vista previa del selector de widgets. -->
+    <string name="wg_ej_lugar">Concepción</string>
+    <string name="wg_ej_temp">18°</string>
+    <string name="wg_ej_estado">Algo nublado</string>
+    <string name="wg_ej_max_min">↑19° ↓9°</string>
+    <string name="wg_ej_hora">15 h</string>
+    <string name="wg_ej_temp_hora">17°</string>
+    <string name="wg_ej_dia">Hoy</string>
+    <string name="wg_ej_max">19°</string>
+    <string name="wg_ej_min">9°</string>
+    <string name="wg_ej_viento">14 km/h</string>
+    <string name="wg_ej_viento_lbl">Viento SO</string>
+    <string name="wg_ej_humedad">72%</string>
+    <string name="wg_ej_uv">4</string>
+    <string name="wg_ej_uv_lbl">UV moderado</string>
+    <string name="wg_ej_aire">Buena</string>
+</resources>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Miniatura del fondo animado en el selector del sistema: cielo brillante, sol con resplandor y nubes glossy. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+
+    <!-- Cielo -->
+    <path android:pathData="M0,0h160v160h-160z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="160">
+                <item android:offset="0" android:color="#FF0A5BD3" />
+                <item android:offset="0.55" android:color="#FF2D8EF2" />
+                <item android:offset="1" android:color="#FF95D6FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Resplandor del sol -->
+    <path android:pathData="M68,46a44,44 0 1,0 88,0a44,44 0 1,0 -88,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="112" android:centerY="46" android:gradientRadius="44">
+                <item android:offset="0" android:color="#D9FFF4C2" />
+                <item android:offset="0.35" android:color="#66FFE08A" />
+                <item android:offset="1" android:color="#00FFD060" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Rayos -->
+    <path
+        android:strokeColor="#99FFF5C8"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M112,20L112,14M130.4,27.6L134.6,23.4M138,46L144,46M130.4,64.4L134.6,68.6M93.6,27.6L89.4,23.4M86,46L80,46M93.6,64.4L89.4,68.6" />
+
+    <!-- Disco del sol -->
+    <path android:pathData="M95,46a17,17 0 1,0 34,0a17,17 0 1,0 -34,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="106" android:centerY="40" android:gradientRadius="23">
+                <item android:offset="0" android:color="#FFFFFFF2" />
+                <item android:offset="0.45" android:color="#FFFFE27A" />
+                <item android:offset="1" android:color="#FFFFB830" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#66FFFFFF"
+        android:pathData="M101,38a6,4 0 1,0 12,0a6,4 0 1,0 -12,0z" />
+
+    <!-- Nube lejana -->
+    <group android:translateX="-10" android:translateY="-4" android:scaleX="0.6" android:scaleY="0.6">
+        <path
+            android:fillColor="#D9EAF2FB"
+            android:pathData="M40,112L110,112a14,14 0 0,0 0,-28a20,20 0 1,0 -36,-6a15,15 0 1,0 -26,10a13,13 0 0,0 -8,24z" />
+    </group>
+
+    <!-- Sombra de la nube principal -->
+    <group android:translateX="6" android:translateY="12">
+        <path
+            android:fillColor="#33203A60"
+            android:pathData="M40,112L110,112a14,14 0 0,0 0,-28a20,20 0 1,0 -36,-6a15,15 0 1,0 -26,10a13,13 0 0,0 -8,24z" />
+    </group>
+
+    <!-- Nube principal -->
+    <group android:translateX="4" android:translateY="8">
+        <path android:pathData="M40,112L110,112a14,14 0 0,0 0,-28a20,20 0 1,0 -36,-6a15,15 0 1,0 -26,10a13,13 0 0,0 -8,24z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="0" android:startY="56" android:endX="0" android:endY="112">
+                    <item android:offset="0" android:color="#FFFFFFFF" />
+                    <item android:offset="0.6" android:color="#FFF3F7FC" />
+                    <item android:offset="1" android:color="#FFC9D5E4" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+
+    <!-- Destellos -->
+    <path
+        android:fillColor="#E6FFFFFF"
+        android:pathData="M22,8L23.5,14.5L30,16L23.5,17.5L22,24L20.5,17.5L14,16L20.5,14.5z" />
+    <path
+        android:fillColor="#99FFFFFF"
+        android:pathData="M62,18L62.8,21.2L66,22L62.8,22.8L62,26L61.2,22.8L58,22L61.2,21.2z" />
+
+    <!-- Brillo de vidrio superior -->
+    <path android:pathData="M0,0h160v64h-160z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="64">
+                <item android:offset="0" android:color="#33FFFFFF" />
+                <item android:offset="1" android:color="#00FFFFFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

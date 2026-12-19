@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos del módulo de datos y avisos (prefijo dt_) -->
+<resources>
+    <string name="dt_my_location">Mi ubicación</string>
+
+    <string name="dt_channel_weather">Clima</string>
+    <string name="dt_channel_weather_desc">Lluvia en la próxima hora, UV alto, heladas y resumen de la mañana</string>
+    <string name="dt_channel_quakes">Sismos</string>
+    <string name="dt_channel_quakes_desc">Sismos recientes cerca de tu ubicación</string>
+
+    <string name="dt_rain_title">Lluvia en la próxima hora</string>
+    <string name="dt_rain_text">%1$s: %2$d %% de probabilidad de lluvia. Lleva paraguas.</string>
+
+    <string name="dt_uv_title">Índice UV alto hoy</string>
+    <string name="dt_uv_text">%1$s: UV máximo %2$d (%3$s). Usa bloqueador y evita el sol del mediodía.</string>
+
+    <string name="dt_frost_title">Posible helada mañana</string>
+    <string name="dt_frost_text">%1$s: mínima de %2$s. Protege plantas, mascotas y cañerías.</string>
+
+    <string name="dt_morning_title">Buenos días</string>
+    <string name="dt_morning_text">%1$s: %2$s a %3$s, %4$s. Lluvia %5$d %%.</string>
+
+    <string name="dt_quake_title">Sismo %1$s a %2$d km — %3$s</string>
+    <string name="dt_quake_text">Profundidad %1$d km · %2$s h · toca para ver más</string>
+</resources>

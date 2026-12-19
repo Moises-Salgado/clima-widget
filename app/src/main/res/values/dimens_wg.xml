@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Medidas del widget. Los textos van en dp (no sp) a propósito: el alto de cada variante está
+  calculado al dp para que nada se corte en el tamaño mínimo, aunque el usuario agrande la letra del sistema.
+  Alto de línea con includeFontPadding=false ≈ 1,17 × tamaño.
+-->
+<resources>
+    <dimen name="wg_radio">24dp</dimen>
+    <dimen name="wg_pad_inicio">14dp</dimen>
+    <dimen name="wg_pad_fin">4dp</dimen>
+    <dimen name="wg_pad_fin_filas">10dp</dimen>
+    <dimen name="wg_pad_vertical">9dp</dimen>
+    <dimen name="wg_pad_chico">10dp</dimen>
+    <dimen name="wg_pad_chico_vertical">8dp</dimen>
+
+    <dimen name="wg_boton">32dp</dimen>
+    <dimen name="wg_boton_pad">7dp</dimen>
+
+    <!-- Hora (TextClock con autoajuste de tamaño) -->
+    <dimen name="wg_hora_min">16dp</dimen>
+    <dimen name="wg_hora_max">56dp</dimen>
+    <dimen name="wg_hora_max_chico">64dp</dimen>
+    <dimen name="wg_hora_alto_grande">44dp</dimen>
+
+    <!-- Líneas fijas -->
+    <dimen name="wg_linea">16dp</dimen>
+    <dimen name="wg_texto_linea_max">13dp</dimen>
+    <dimen name="wg_texto_linea_min">8dp</dimen>
+    <dimen name="wg_pin">11dp</dimen>
+
+    <!-- Clima actual -->
+    <dimen name="wg_icono">32dp</dimen>
+    <dimen name="wg_icono_chico">26dp</dimen>
+    <dimen name="wg_temp">30dp</dimen>
+    <dimen name="wg_temp_chico">24dp</dimen>
+    <dimen name="wg_texto">12dp</dimen>
+    <dimen name="wg_estado_max_ancho">110dp</dimen>
+
+    <!-- Filas de pronóstico -->
+    <dimen name="wg_panel_pad">3dp</dimen>
+    <dimen name="wg_separacion">4dp</dimen>
+    <dimen name="wg_item_texto">11dp</dimen>
+    <dimen name="wg_item_temp">12dp</dimen>
+    <dimen name="wg_item_icono">18dp</dimen>
+    <dimen name="wg_item_gap">2dp</dimen>
+
+    <!-- Detalles -->
+    <dimen name="wg_det_valor_alto">14dp</dimen>
+    <dimen name="wg_det_valor_max">12dp</dimen>
+    <dimen name="wg_det_lbl_alto">12dp</dimen>
+    <dimen name="wg_det_lbl_max">10dp</dimen>
+</resources>

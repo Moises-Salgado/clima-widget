@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Un día del pronóstico (se agrega con RemoteViews.addView). Alto: 13 + 2 + 18 + 2 + 13 = 48 dp. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/wg_it_dia"
+        style="@style/WgTextoSec"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/wg_ej_dia"
+        android:textSize="@dimen/wg_item_texto" />
+
+    <ImageView
+        android:id="@+id/wg_it_icono"
+        android:layout_width="@dimen/wg_item_icono"
+        android:layout_height="@dimen/wg_item_icono"
+        android:layout_marginTop="@dimen/wg_item_gap"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_sol" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/wg_item_gap"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/wg_it_max"
+            style="@style/WgTexto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/wg_ej_max"
+            android:textSize="@dimen/wg_item_texto" />
+
+        <TextView
+            android:id="@+id/wg_it_min"
+            style="@style/WgTextoSec"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="3dp"
+            android:text="@string/wg_ej_min"
+            android:textSize="@dimen/wg_item_texto" />
+    </LinearLayout>
+</LinearLayout>

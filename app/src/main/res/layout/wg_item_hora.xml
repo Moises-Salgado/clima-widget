@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Una hora del pronóstico (se agrega con RemoteViews.addView). Alto: 13 + 2 + 18 + 2 + 15 = 50 dp. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/wg_it_hora"
+        style="@style/WgTextoSec"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/wg_ej_hora"
+        android:textSize="@dimen/wg_item_texto" />
+
+    <ImageView
+        android:id="@+id/wg_it_icono"
+        android:layout_width="@dimen/wg_item_icono"
+        android:layout_height="@dimen/wg_item_icono"
+        android:layout_marginTop="@dimen/wg_item_gap"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_parcial_dia" />
+
+    <TextView
+        android:id="@+id/wg_it_temp"
+        style="@style/WgTexto"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/wg_item_gap"
+        android:text="@string/wg_ej_temp_hora"
+        android:textSize="@dimen/wg_item_temp" />
+</LinearLayout>
