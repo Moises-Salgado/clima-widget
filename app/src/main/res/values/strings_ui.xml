@@ -76,7 +76,7 @@
     <string name="ui_fondo">Fondo</string>
     <string name="ui_fondo_dinamico">Dinámico según el clima</string>
     <string name="ui_fondo_color">Color propio</string>
-    <string name="ui_fondo_animado">Ver fondo animado</string>
+    <string name="ui_fondo_ver_animado">Ver fondo animado</string>
     <string name="ui_bateria_titulo">Actualización en segundo plano</string>
     <string name="ui_bateria_ok">El widget se puede actualizar solo con la app cerrada.</string>
     <string name="ui_bateria_falta">El ahorro de batería del teléfono puede frenar el widget y dejarlo con el clima viejo (por ejemplo, con lluvia que ya pasó).</string>

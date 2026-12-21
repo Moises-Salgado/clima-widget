@@ -133,7 +133,7 @@ fun WidgetScreen(vm: AppViewModel, now: Long, scene: Scene, padding: PaddingValu
             SectionTitle(stringResource(R.string.ui_fondo))
             Spacer(Modifier.height(10.dp))
             ChipRow(
-                listOf(stringResource(R.string.ui_fondo_dinamico), stringResource(R.string.ui_fondo_color), stringResource(R.string.ui_fondo_animado)),
+                listOf(stringResource(R.string.ui_fondo_dinamico), stringResource(R.string.ui_fondo_color), stringResource(R.string.ui_fondo_ver_animado)),
                 selected = saved.bgMode.ordinal,
                 onSelect = { i -> vm.update { it.copy(bgMode = BgMode.values()[i]) } },
             )
