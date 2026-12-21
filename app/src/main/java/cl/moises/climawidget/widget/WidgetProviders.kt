@@ -17,6 +17,7 @@ abstract class ClimaBaseProvider(private val kind: WidgetKind) : AppWidgetProvid
         // Dibuja todos los widgets en segundo plano (goAsync) para no trabar el hilo principal.
         WidgetUpdater.updateAllAsync(this, context)
         Refresh.schedule(context)
+        WidgetTicker.schedule(context)
         // Evita bucles: WorkManager vuelve a llamar a updateAll, que no dispara onUpdate, pero el sistema
         // puede mandar varios APPWIDGET_UPDATE seguidos (arranque, reinstalación, varios widgets).
         if (System.currentTimeMillis() - Refresh.lastAttempt(context) > DIEZ_MINUTOS) {
@@ -36,6 +37,7 @@ abstract class ClimaBaseProvider(private val kind: WidgetKind) : AppWidgetProvid
 
     override fun onEnabled(context: Context) {
         Refresh.schedule(context)
+        WidgetTicker.schedule(context)
     }
 
     override fun onReceive(context: Context, intent: Intent) {

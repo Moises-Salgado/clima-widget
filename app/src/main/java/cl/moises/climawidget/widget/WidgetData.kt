@@ -86,7 +86,7 @@ internal class WidgetData(
             val uv = w.current.uv
             return WidgetData(
                 hasData = true,
-                place = w.place.name.ifBlank { ctx.getString(R.string.wg_ubicacion) },
+                place = w.place.name.ifBlank { ctx.getString(R.string.wg_ubicacion) } + edad(now - w.fetchedAt),
                 icon = WeatherCodes.icon(code, isDay),
                 temp = WeatherCodes.temp(temp, f),
                 state = WeatherCodes.label(code),
@@ -109,4 +109,11 @@ internal class WidgetData(
             return ctx.getString(if (h < 12) R.string.wg_hora_am else R.string.wg_hora_pm, h12)
         }
     }
+}
+
+/** " · hace 2 h" cuando la última descarga tiene más de 90 minutos (para que se note si el teléfono frenó las actualizaciones). */
+internal fun edad(ms: Long): String = when {
+    ms < 90 * 60_000L -> ""
+    ms < 24 * 3_600_000L -> " · hace ${ms / 3_600_000L} h"
+    else -> " · hace ${ms / 86_400_000L} d"
 }

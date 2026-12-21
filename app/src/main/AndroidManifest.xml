@@ -8,6 +8,7 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <uses-feature android:name="android.software.live_wallpaper" android:required="false" />
 
@@ -64,6 +65,11 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_grande_info" />
         </receiver>
+
+        <!-- Repinta los widgets cada ~15 min con el pronóstico guardado -->
+        <receiver
+            android:name=".widget.RepintarReceiver"
+            android:exported="false" />
 
         <!-- Fondo de pantalla animado (módulo wallpaper) -->
         <service

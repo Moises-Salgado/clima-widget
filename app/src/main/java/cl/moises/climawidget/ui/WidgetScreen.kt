@@ -133,7 +133,7 @@ fun WidgetScreen(vm: AppViewModel, now: Long, scene: Scene, padding: PaddingValu
             SectionTitle(stringResource(R.string.ui_fondo))
             Spacer(Modifier.height(10.dp))
             ChipRow(
-                listOf(stringResource(R.string.ui_fondo_dinamico), stringResource(R.string.ui_fondo_color)),
+                listOf(stringResource(R.string.ui_fondo_dinamico), stringResource(R.string.ui_fondo_color), stringResource(R.string.ui_fondo_animado)),
                 selected = saved.bgMode.ordinal,
                 onSelect = { i -> vm.update { it.copy(bgMode = BgMode.values()[i]) } },
             )
@@ -287,6 +287,8 @@ fun WidgetPreview(s: Settings, weather: Weather?, now: Long, scene: Scene, modif
                     alpha = s.opacity,
                     modifier = Modifier.fillMaxSize(),
                 )
+            } else if (s.bgMode == BgMode.WALLPAPER) {
+                Box(Modifier.fillMaxSize().background(Color(0xFF0B1A33).copy(alpha = (s.opacity * 0.32f).coerceIn(0.06f, 0.4f))))
             } else {
                 Box(Modifier.fillMaxSize().background(Color(s.customColor).copy(alpha = s.opacity)))
             }

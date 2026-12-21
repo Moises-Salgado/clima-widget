@@ -5,7 +5,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 enum class WidgetStyle { GLASS, SOLID, MINIMAL }   // vidrio con cielo dinámico, color sólido, solo texto sobre leve sombra
-enum class BgMode { DYNAMIC, CUSTOM }              // cielo según clima y hora, o color elegido
+enum class BgMode { DYNAMIC, CUSTOM, WALLPAPER }   // cielo según clima y hora, color elegido, o vidrio claro que deja ver el fondo animado
 enum class FontStyle { LIGHT, REGULAR, BOLD, CONDENSED }
 
 /** Todos los ajustes del usuario. Valores por defecto = la experiencia recomendada. */

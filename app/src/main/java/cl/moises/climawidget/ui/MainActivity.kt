@@ -76,6 +76,7 @@ class MainActivity : ComponentActivity() {
         )
         vm = ViewModelProvider(this)[AppViewModel::class.java]
         Refresh.schedule(applicationContext)
+        cl.moises.climawidget.widget.WidgetTicker.schedule(applicationContext)
         if (savedInstanceState == null) vm.refreshIfStale()
 
         val actions = UiActions(

@@ -1,6 +1,14 @@
 package cl.moises.climawidget.ui
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.PowerManager
+import android.provider.Settings
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import android.content.pm.PackageManager
 import android.os.Build
 import android.widget.Toast
@@ -167,6 +175,9 @@ fun AjustesScreen(vm: AppViewModel, actions: UiActions, padding: PaddingValues) 
             )
         }
 
+        // ---- Batería: sin esto, marcas como Honor/Huawei/Xiaomi frenan el widget ----
+        BatteryCard()
+
         // ---- Permisos ----
         GlassCard {
             SectionTitle(stringResource(R.string.ui_permisos), Icons.Default.Lock)
@@ -297,3 +308,60 @@ private fun appVersion(ctx: Context): String = runCatching {
     }
     info.versionName ?: "?"
 }.getOrDefault("?")
+
+
+private fun batteryFree(ctx: Context): Boolean =
+    (ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isIgnoringBatteryOptimizations(ctx.packageName) ?: true
+
+private fun launch(ctx: Context, vararg intents: Intent) {
+    for (i in intents) {
+        if (runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) return
+    }
+}
+
+/** Estado del ahorro de batería y botones para liberar la app. Se revisa de nuevo al volver a la pantalla. */
+@Composable
+private fun BatteryCard() {
+    val ctx = LocalContext.current
+    var free by remember { mutableStateOf(batteryFree(ctx)) }
+    val owner = LocalLifecycleOwner.current
+    DisposableEffect(owner) {
+        val obs = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_RESUME) free = batteryFree(ctx) }
+        owner.lifecycle.addObserver(obs)
+        onDispose { owner.lifecycle.removeObserver(obs) }
+    }
+    GlassCard {
+        SectionTitle(stringResource(R.string.ui_bateria_titulo), Icons.Default.Home)
+        Spacer(Modifier.height(8.dp))
+        StatusLine(free, stringResource(if (free) R.string.ui_bateria_ok else R.string.ui_bateria_falta))
+        if (!free) {
+            Spacer(Modifier.height(10.dp))
+            GlossButton(
+                text = stringResource(R.string.ui_bateria_boton),
+                onClick = {
+                    launch(
+                        ctx,
+                        Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + ctx.packageName)),
+                        Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS),
+                    )
+                },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        Spacer(Modifier.height(10.dp))
+        Text(stringResource(R.string.ui_bateria_marca), style = MaterialTheme.typography.bodySmall, color = TextFaint)
+        Spacer(Modifier.height(8.dp))
+        GlossButton(
+            text = stringResource(R.string.ui_bateria_abrir),
+            onClick = {
+                launch(
+                    ctx,
+                    Intent(Intent.ACTION_POWER_USAGE_SUMMARY),
+                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + ctx.packageName)),
+                )
+            },
+            modifier = Modifier.fillMaxWidth(),
+            primary = false,
+        )
+    }
+}

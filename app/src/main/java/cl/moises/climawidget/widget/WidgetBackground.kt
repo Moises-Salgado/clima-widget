@@ -64,12 +64,16 @@ internal object WidgetBackground {
 
         when (s.style) {
             WidgetStyle.GLASS -> {
-                if (s.bgMode == BgMode.DYNAMIC) drawSky(canvas, rect, radius, scene, d, alpha)
-                else fillRound(canvas, rect, radius, s.customColor, s.opacity)
+                when (s.bgMode) {
+                    BgMode.DYNAMIC -> drawSky(canvas, rect, radius, scene, d, alpha)
+                    BgMode.CUSTOM -> fillRound(canvas, rect, radius, s.customColor, s.opacity)
+                    // Vidrio claro: deja ver el fondo de pantalla animado (la lluvia, las nubes) a través del widget.
+                    BgMode.WALLPAPER -> fillRound(canvas, rect, radius, 0xFF0B1A33.toInt(), (s.opacity * 0.32f).coerceIn(0.06f, 0.4f))
+                }
                 drawGlass(canvas, rect, radius, d)
             }
             WidgetStyle.SOLID -> {
-                val color = if (s.bgMode == BgMode.DYNAMIC) skyColor(scene) else s.customColor
+                val color = if (s.bgMode == BgMode.CUSTOM) s.customColor else skyColor(scene)
                 fillRound(canvas, rect, radius, color, s.opacity)
             }
             WidgetStyle.MINIMAL -> Unit
