@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="300dp" android:height="200dp" android:viewportWidth="300" android:viewportHeight="200">
+            <group android:name="lejos" >
+                <path android:strokeColor="#CFE6FF" android:strokeAlpha="0.35" android:strokeWidth="1.0" android:strokeLineCap="round" android:pathData="M29.2,95.3l-1.5,9.0M29.2,-104.7l-1.5,9.0M254.6,40.2l-1.5,9.0M254.6,-159.8l-1.5,9.0M285.4,177.5l-1.5,9.0M285.4,-22.5l-1.5,9.0M121.1,73.0l-1.5,9.0M121.1,-127.0l-1.5,9.0M134.4,77.2l-1.5,9.0M134.4,-122.8l-1.5,9.0M308.3,77.3l-1.5,9.0M308.3,-122.7l-1.5,9.0M-1.4,18.7l-1.5,9.0M-1.4,-181.3l-1.5,9.0M219.8,198.6l-1.5,9.0M219.8,-1.4l-1.5,9.0M148.7,98.3l-1.5,9.0M148.7,-101.7l-1.5,9.0M166.1,149.6l-1.5,9.0M166.1,-50.4l-1.5,9.0M61.1,121.8l-1.5,9.0M61.1,-78.2l-1.5,9.0M168.1,124.5l-1.5,9.0M168.1,-75.5l-1.5,9.0M47.8,34.0l-1.5,9.0M47.8,-166.0l-1.5,9.0M101.4,185.4l-1.5,9.0M101.4,-14.6l-1.5,9.0M100.9,119.4l-1.5,9.0M100.9,-80.6l-1.5,9.0M88.1,20.7l-1.5,9.0M88.1,-179.3l-1.5,9.0M11.0,162.7l-1.5,9.0M11.0,-37.3l-1.5,9.0M238.6,75.0l-1.5,9.0M238.6,-125.0l-1.5,9.0M208.7,135.2l-1.5,9.0M208.7,-64.8l-1.5,9.0M277.6,191.7l-1.5,9.0M277.6,-8.3l-1.5,9.0M120.2,197.8l-1.5,9.0M120.2,-2.2l-1.5,9.0M297.7,118.1l-1.5,9.0M297.7,-81.9l-1.5,9.0M272.6,98.2l-1.5,9.0M272.6,-101.8l-1.5,9.0M110.2,49.4l-1.5,9.0M110.2,-150.6l-1.5,9.0M270.4,32.5l-1.5,9.0M270.4,-167.5l-1.5,9.0M12.2,161.1l-1.5,9.0M12.2,-38.9l-1.5,9.0M237.7,96.6l-1.5,9.0M237.7,-103.4l-1.5,9.0M257.8,10.4l-1.5,9.0M257.8,-189.6l-1.5,9.0M72.6,58.0l-1.5,9.0M72.6,-142.0l-1.5,9.0M124.3,34.1l-1.5,9.0M124.3,-165.9l-1.5,9.0M12.2,67.6l-1.5,9.0M12.2,-132.4l-1.5,9.0M277.7,196.7l-1.5,9.0M277.7,-3.3l-1.5,9.0M228.7,95.8l-1.5,9.0M228.7,-104.2l-1.5,9.0M70.7,191.8l-1.5,9.0M70.7,-8.2l-1.5,9.0" />
+            </group>
+            <group android:name="cerca" >
+                <path android:strokeColor="#E6F2FF" android:strokeAlpha="0.55" android:strokeWidth="1.6" android:strokeLineCap="round" android:pathData="M158.2,145.7l-3.0,16.0M158.2,-54.3l-3.0,16.0M-0.9,42.4l-3.0,16.0M-0.9,-157.6l-3.0,16.0M258.2,159.0l-3.0,16.0M258.2,-41.0l-3.0,16.0M272.1,120.3l-3.0,16.0M272.1,-79.7l-3.0,16.0M126.3,116.2l-3.0,16.0M126.3,-83.8l-3.0,16.0M261.8,61.6l-3.0,16.0M261.8,-138.4l-3.0,16.0M161.0,55.2l-3.0,16.0M161.0,-144.8l-3.0,16.0M235.8,2.0l-3.0,16.0M235.8,-198.0l-3.0,16.0M209.3,190.8l-3.0,16.0M209.3,-9.2l-3.0,16.0M-2.5,118.7l-3.0,16.0M-2.5,-81.3l-3.0,16.0M196.0,170.3l-3.0,16.0M196.0,-29.7l-3.0,16.0M177.0,51.4l-3.0,16.0M177.0,-148.6l-3.0,16.0M119.8,191.7l-3.0,16.0M119.8,-8.3l-3.0,16.0M279.8,26.7l-3.0,16.0M279.8,-173.3l-3.0,16.0M20.3,18.8l-3.0,16.0M20.3,-181.2l-3.0,16.0M-1.9,89.4l-3.0,16.0M-1.9,-110.6l-3.0,16.0M35.1,173.5l-3.0,16.0M35.1,-26.5l-3.0,16.0M199.7,25.3l-3.0,16.0M199.7,-174.7l-3.0,16.0M162.4,64.9l-3.0,16.0M162.4,-135.1l-3.0,16.0M148.0,43.9l-3.0,16.0M148.0,-156.1l-3.0,16.0M43.1,36.8l-3.0,16.0M43.1,-163.2l-3.0,16.0M110.9,142.0l-3.0,16.0M110.9,-58.0l-3.0,16.0" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="lejos">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateY" android:valueFrom="0" android:valueTo="200" android:duration="1500" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="cerca">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateY" android:valueFrom="0" android:valueTo="200" android:duration="900" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+</animated-vector>

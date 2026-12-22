@@ -19,6 +19,9 @@
         android:scaleType="fitXY"
         android:src="@drawable/wg_fondo_preview" />
 
+    <!-- Movimiento: nubes, lluvia, nieve, sol, estrellas (ver tools/generar_animaciones_widget.py) -->
+    <include layout="@layout/wg_capa_animada" />
+
     <LinearLayout
         android:id="@+id/wg_contenido"
         android:layout_width="match_parent"

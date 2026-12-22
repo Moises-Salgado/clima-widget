@@ -215,6 +215,7 @@ fun WidgetScreen(vm: AppViewModel, now: Long, scene: Scene, padding: PaddingValu
                 subtitle = stringResource(R.string.ui_mostrar_pronostico_sub),
             )
             SettingSwitch(stringResource(R.string.ui_mostrar_comuna), saved.showPlace, { v -> vm.update { it.copy(showPlace = v) } })
+            SettingSwitch(stringResource(R.string.ui_widget_movimiento), saved.widgetAnimated, { v -> vm.update { it.copy(widgetAnimated = v) } })
         }
 
         GlassCard {

@@ -13,7 +13,10 @@ import android.view.View
 import android.widget.RemoteViews
 import cl.moises.climawidget.R
 import cl.moises.climawidget.core.FontStyle
+import cl.moises.climawidget.core.Scene
 import cl.moises.climawidget.core.SceneFactory
+import cl.moises.climawidget.core.Sky
+import cl.moises.climawidget.core.TimeOfDay
 import cl.moises.climawidget.core.Settings
 import cl.moises.climawidget.core.Weather
 import cl.moises.climawidget.core.WidgetStyle
@@ -58,10 +61,10 @@ internal object WidgetRenderer {
             val map = LinkedHashMap<SizeF, RemoteViews>()
             for (v in Variant.values()) {
                 val key = SizeF(v.minWidthDp, v.minHeightDp)
-                map[key] = variantViews(ctx, v, s, data, bitmaps[nearestAspect(sizes, key)], clicks)
+                map[key] = variantViews(scene,ctx, v, s, data, bitmaps[nearestAspect(sizes, key)], clicks)
             }
             sizes.forEachIndexed { i, size ->
-                map[size] = variantViews(ctx, Variant.forSize(size.width, size.height), s, data, bitmaps[i], clicks)
+                map[size] = variantViews(scene,ctx, Variant.forSize(size.width, size.height), s, data, bitmaps[i], clicks)
             }
             return RemoteViews(map)
         }
@@ -70,10 +73,12 @@ internal object WidgetRenderer {
         if (portrait != null && landscape != null && portrait != landscape) {
             val budget = budgetPerBitmap(ctx, budgetFactor, 2)
             val port = variantViews(
+                scene,
                 ctx, Variant.forSize(portrait.width, portrait.height), s, data,
                 WidgetBackground.render(ctx, s, scene, portrait.width, portrait.height, budget), clicks,
             )
             val land = variantViews(
+                scene,
                 ctx, Variant.forSize(landscape.width, landscape.height), s, data,
                 WidgetBackground.render(ctx, s, scene, landscape.width, landscape.height, budget), clicks,
             )
@@ -82,6 +87,7 @@ internal object WidgetRenderer {
         val size = portrait ?: landscape ?: fallback
         val budget = budgetPerBitmap(ctx, budgetFactor, 1)
         return variantViews(
+            scene,
             ctx, Variant.forSize(size.width, size.height), s, data,
             WidgetBackground.render(ctx, s, scene, size.width, size.height, budget), clicks,
         )
@@ -154,6 +160,7 @@ internal object WidgetRenderer {
      * porque el launcher puede reaplicar estos RemoteViews sobre vistas ya existentes.
      */
     private fun variantViews(
+        scene: Scene,
         ctx: Context,
         v: Variant,
         s: Settings,
@@ -172,6 +179,10 @@ internal object WidgetRenderer {
         } else {
             rv.setViewVisibility(R.id.wg_fondo, View.GONE)
         }
+
+        // Movimiento según el cielo del momento (AnimatedVectorDrawables que anima el propio launcher)
+        val on = animatedLayers(scene, s)
+        for ((layer, id) in CAPAS) rv.setViewVisibility(id, if (layer in on) View.VISIBLE else View.GONE)
 
         // Hora: 4 relojes con letras distintas, se muestra uno (RemoteViews no permite setTypeface).
         val clockFormat = if (s.use24h) "HH:mm" else "h:mm"
@@ -293,5 +304,30 @@ internal object WidgetRenderer {
     private fun withAlpha(color: Int, factor: Float): Int {
         val a = ((color ushr 24) * factor).roundToInt().coerceIn(0, 255)
         return (color and 0x00FFFFFF) or (a shl 24)
+    }
+
+    // ---------- Capa animada ----------
+
+    private val CAPAS = listOf(
+        "nubes" to R.id.wg_an_nubes, "nubes_densas" to R.id.wg_an_nubes_densas, "niebla" to R.id.wg_an_niebla,
+        "lluvia" to R.id.wg_an_lluvia, "lluvia_fuerte" to R.id.wg_an_lluvia_fuerte, "nieve" to R.id.wg_an_nieve,
+        "sol" to R.id.wg_an_sol, "estrellas" to R.id.wg_an_estrellas, "rayo" to R.id.wg_an_rayo,
+    )
+
+    /** Qué capas se mueven: soleado → haces de sol; noche despejada → estrellas; nublado → nubes; lluvia, nieve, niebla, tormenta. */
+    private fun animatedLayers(scene: Scene, s: Settings): Set<String> {
+        if (!s.widgetAnimated) return emptySet()
+        val night = scene.time == TimeOfDay.NIGHT
+        return when (scene.sky) {
+            Sky.CLEAR -> if (night) setOf("estrellas") else setOf("sol")
+            Sky.PARTLY -> if (night) setOf("estrellas", "nubes") else setOf("sol", "nubes")
+            Sky.CLOUDY -> setOf("nubes")
+            Sky.OVERCAST -> setOf("nubes_densas")
+            Sky.FOG -> setOf("niebla")
+            Sky.DRIZZLE, Sky.RAIN -> setOf("nubes_densas", "lluvia")
+            Sky.HEAVY_RAIN -> setOf("nubes_densas", "lluvia_fuerte")
+            Sky.SNOW -> setOf("nubes_densas", "nieve")
+            Sky.STORM -> setOf("nubes_densas", "lluvia_fuerte", "rayo")
+        }
     }
 }

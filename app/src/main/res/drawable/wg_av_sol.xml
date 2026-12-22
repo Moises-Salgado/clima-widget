@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="300dp" android:height="200dp" android:viewportWidth="300" android:viewportHeight="200">
+            <group android:name="haces" android:pivotX="0" android:pivotY="0">
+                <path android:fillColor="#FFF3C4" android:fillAlpha="0.1" android:pathData="M0,0L512.1,-90.3L518.7,-36.3zM0,0L517.2,54.4L508.6,108.1zM0,0L482.1,194.8L459.1,244.1zM0,0L409.8,320.1L374.1,361.2zM0,0L305.6,420.7L260.0,450.3zM0,0L177.9,488.6L125.8,504.6zM0,0L36.3,518.7L-18.1,519.7z" />
+            </group>
+                <path android:name="brillo" android:fillColor="#FFE9A0" android:fillAlpha="0.1" android:pathData="M-70.0,0.0a70.0,70.0 0 1,1 140.0,0a70.0,70.0 0 1,1 -140.0,0z" />
+        </vector>
+    </aapt:attr>
+    <target android:name="haces">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="rotation" android:valueFrom="-6" android:valueTo="8" android:duration="9000" android:startOffset="0" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" android:valueType="floatType"/>
+        </aapt:attr>
+    </target>
+    <target android:name="brillo">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.06" android:valueTo="0.2" android:duration="3200" android:startOffset="0" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" android:valueType="floatType"/>
+        </aapt:attr>
+    </target>
+</animated-vector>

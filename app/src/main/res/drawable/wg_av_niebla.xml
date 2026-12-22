@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="300dp" android:height="200dp" android:viewportWidth="300" android:viewportHeight="200">
+            <group android:name="lejos" >
+                <path android:fillColor="#F2F5F8" android:fillAlpha="0.12" android:pathData="M15.0,101.5h129.7a15.0,15.0 0 0,1 0,30.0h-129.7a15.0,15.0 0 0,1 0,-30.0zM315.0,101.5h129.7a15.0,15.0 0 0,1 0,30.0h-129.7a15.0,15.0 0 0,1 0,-30.0zM114.9,62.9h140.7a14.9,14.9 0 0,1 0,29.7h-140.7a14.9,14.9 0 0,1 0,-29.7zM414.9,62.9h140.7a14.9,14.9 0 0,1 0,29.7h-140.7a14.9,14.9 0 0,1 0,-29.7zM212.8,51.7h146.1a12.8,12.8 0 0,1 0,25.5h-146.1a12.8,12.8 0 0,1 0,-25.5zM512.8,51.7h146.1a12.8,12.8 0 0,1 0,25.5h-146.1a12.8,12.8 0 0,1 0,-25.5z" />
+            </group>
+            <group android:name="cerca" >
+                <path android:fillColor="#F2F5F8" android:fillAlpha="0.16" android:pathData="M18.4,131.8h124.7a18.4,18.4 0 0,1 0,36.7h-124.7a18.4,18.4 0 0,1 0,-36.7zM318.4,131.8h124.7a18.4,18.4 0 0,1 0,36.7h-124.7a18.4,18.4 0 0,1 0,-36.7zM118.3,159.0h162.9a18.3,18.3 0 0,1 0,36.6h-162.9a18.3,18.3 0 0,1 0,-36.6zM418.3,159.0h162.9a18.3,18.3 0 0,1 0,36.6h-162.9a18.3,18.3 0 0,1 0,-36.6zM218.6,179.8h174.3a18.6,18.6 0 0,1 0,37.2h-174.3a18.6,18.6 0 0,1 0,-37.2zM518.6,179.8h174.3a18.6,18.6 0 0,1 0,37.2h-174.3a18.6,18.6 0 0,1 0,-37.2z" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="lejos">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateX" android:valueFrom="0" android:valueTo="-300" android:duration="60000" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="cerca">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateX" android:valueFrom="0" android:valueTo="-300" android:duration="38000" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+</animated-vector>

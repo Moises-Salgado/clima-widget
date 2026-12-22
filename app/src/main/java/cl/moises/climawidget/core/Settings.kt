@@ -25,6 +25,7 @@ data class Settings(
     val showMaxMin: Boolean = true,
     val showForecast: Boolean = true,  // fila de próximas horas / días en los tamaños mediano y grande
     val showPlace: Boolean = true,
+    val widgetAnimated: Boolean = true, // nubes, lluvia, nieve, sol y estrellas en movimiento dentro del widget
     // Lugar
     val useGps: Boolean = true,
     val selected: Place? = null,       // comuna favorita fija cuando useGps = false
@@ -70,7 +71,7 @@ object SettingsStore {
         .put("style", s.style.name).put("bgMode", s.bgMode.name).put("customColor", s.customColor)
         .put("opacity", s.opacity.toDouble()).put("cornerDp", s.cornerDp).put("accent", s.accent).put("textColor", s.textColor)
         .put("font", s.font.name).put("use24h", s.use24h).put("fahrenheit", s.fahrenheit)
-        .put("showDate", s.showDate).put("showMaxMin", s.showMaxMin).put("showForecast", s.showForecast).put("showPlace", s.showPlace)
+        .put("showDate", s.showDate).put("showMaxMin", s.showMaxMin).put("showForecast", s.showForecast).put("showPlace", s.showPlace).put("widgetAnimated", s.widgetAnimated)
         .put("useGps", s.useGps).put("selected", s.selected?.let { placeToJson(it) } ?: JSONObject.NULL)
         .put("favorites", JSONArray().apply { s.favorites.forEach { put(placeToJson(it)) } })
         .put("alertRain", s.alertRain).put("alertUv", s.alertUv).put("alertFrost", s.alertFrost)
@@ -96,6 +97,7 @@ object SettingsStore {
             showMaxMin = o.optBoolean("showMaxMin", d.showMaxMin),
             showForecast = o.optBoolean("showForecast", d.showForecast),
             showPlace = o.optBoolean("showPlace", d.showPlace),
+            widgetAnimated = o.optBoolean("widgetAnimated", d.widgetAnimated),
             useGps = o.optBoolean("useGps", d.useGps),
             selected = o.optJSONObject("selected")?.let { runCatching { placeFromJson(it) }.getOrNull() },
             favorites = o.optJSONArray("favorites")?.let { a -> (0 until a.length()).mapNotNull { runCatching { placeFromJson(a.getJSONObject(it)) }.getOrNull() } } ?: emptyList(),

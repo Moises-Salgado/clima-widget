@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="300dp" android:height="200dp" android:viewportWidth="300" android:viewportHeight="200">
+                <path android:name="destello" android:fillColor="#FFFFFF" android:fillAlpha="0" android:pathData="M0,0h300v200h-300z" />
+                <path android:name="rayo" android:fillColor="#FFF6C8" android:fillAlpha="0" android:pathData="M205,0L180,70L196,70L170,150L220,55L202,55L222,0z" />
+        </vector>
+    </aapt:attr>
+    <target android:name="destello">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="7000" android:repeatCount="infinite"><propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType"><keyframe android:fraction="0" android:value="0.00" /><keyframe android:fraction="0.8" android:value="0.00" /><keyframe android:fraction="0.81" android:value="0.35" /><keyframe android:fraction="0.83" android:value="0.00" /><keyframe android:fraction="0.85" android:value="0.24" /><keyframe android:fraction="0.88" android:value="0.00" /><keyframe android:fraction="1" android:value="0.00" /></propertyValuesHolder></objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="rayo">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="7000" android:repeatCount="infinite"><propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType"><keyframe android:fraction="0" android:value="0.00" /><keyframe android:fraction="0.8" android:value="0.00" /><keyframe android:fraction="0.81" android:value="0.95" /><keyframe android:fraction="0.83" android:value="0.00" /><keyframe android:fraction="0.85" android:value="0.66" /><keyframe android:fraction="0.88" android:value="0.00" /><keyframe android:fraction="1" android:value="0.00" /></propertyValuesHolder></objectAnimator>
+        </aapt:attr>
+    </target>
+</animated-vector>
